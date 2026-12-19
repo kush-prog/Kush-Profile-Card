@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kush Chauhan is a Full-Stack Developer building web applications, APIs, and backend services.">
+  <meta name="theme-color" content="#fffbe8">
+  <title>Kush Chauhan — Full-Stack Developer</title>
+
+  <!-- Set the theme before the browser paints to avoid a flash on reload. -->
+  <script>
+    (() => {
+      let theme;
+      try { theme = localStorage.getItem('profile-theme'); } catch (_) { /* Storage may be disabled. */ }
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <style>
+    /* Theme tokens: all surfaces, text and accents switch through data-theme. */
+    :root {
+      color-scheme: light;
+      --page: #f6efc9;
+      --card: #fffbe8;
+      --surface: #fff4bf;
+      --text: #25272a;
+      --muted: #555348;
+      --line: #e3d69d;
+      --accent: #3d4145;
+      --accent-hover: #25282b;
+      --accent-soft: #f8eaa6;
+      --shadow: 0 24px 60px rgba(53, 48, 24, .14), 0 3px 10px rgba(53, 48, 24, .06);
+      --focus: #8b3f00;
+      --ease: 220ms ease;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #171819;
+      --card: #232527;
+      --surface: #2d3032;
+      --text: #fff8d8;
+      --muted: #e0d9b7;
+      --line: #555044;
+      --accent: #ffe785;
+      --accent-hover: #fff1ae;
+      --accent-soft: #3e3b2f;
+      --shadow: 0 24px 60px rgba(0, 0, 0, .34), 0 3px 10px rgba(0, 0, 0, .2);
+      --focus: #ffd966;
+    }
+    * { box-sizing: border-box; }
+    html { min-width: 320px; background: var(--page); }
+    body {
+      min-height: 100svh;
+      margin: 0;
+      padding: 24px 16px;
+      display: grid;
+      place-items: center;
+      background: var(--page);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: background-color var(--ease), color var(--ease);
+    }
+    button, a { font: inherit; }
+    button:focus-visible, a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+    .profile-card {
+      width: min(100%, 1320px);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      animation: arrive 560ms cubic-bezier(.2,.75,.25,1) both;
+      transition: background-color var(--ease), border-color var(--ease), box-shadow var(--ease);
+    }
+    .card-top {
+      position: relative;
+      min-height: clamp(190px, 26vw, 300px);
+      background: #353637 url("cover-art.svg") center 48% / cover no-repeat;
+    }
+    .theme-toggle {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      min-width: 44px;
+      min-height: 44px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.55);
+      border-radius: 14px;
+      color: #fff;
+      background: rgba(28, 24, 86, .25);
+      cursor: pointer;
+      transition: background-color var(--ease), transform var(--ease);
+    }
+    .theme-toggle:hover { background: rgba(28, 24, 86, .45); transform: translateY(-1px); }
+    .theme-toggle svg { width: 21px; height: 21px; }
+    .theme-toggle .icon-moon, [data-theme="dark"] .theme-toggle .icon-sun { display: none; }
+    [data-theme="dark"] .theme-toggle .icon-moon { display: block; }
+    .card-content { padding: 0 24px 28px; }
+    .avatar {
+      position: relative;
+      z-index: 1;
+      width: 132px;
+      height: 132px;
+      margin-top: -66px;
+      display: block;
+      object-fit: cover;
+      object-position: center 30%;
+      border: 5px solid var(--card);
+      border-radius: 50%;
+      box-shadow: 0 4px 14px rgba(25, 31, 55, .12);
+      background: var(--surface);
+      transition: border-color var(--ease);
+    }
+    .profile-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 30px; }
+    .intro { min-width: 0; }
+    h1 { margin: 18px 0 5px; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.08; letter-spacing: -.045em; overflow-wrap: anywhere; }
+    .role { margin: 0; color: var(--accent); font-size: 1rem; font-weight: 700; }
+    .bio { max-width: 58ch; margin: 15px 0 22px; color: var(--muted); font-size: clamp(.98rem, 2vw, 1.08rem); line-height: 1.7; }
+    .location { margin: 12px 0 0; color: var(--muted); font-size: .92rem; }
+    .profile-details { min-width: 0; padding-top: 2px; }
+    .section-label { margin: 0 0 12px; color: var(--muted); font-size: .75rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+    .skills { display: flex; flex-wrap: wrap; gap: 9px; margin: 0; padding: 0; list-style: none; }
+    .skills li { padding: 8px 13px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); font-size: .88rem; font-weight: 650; transition: background-color var(--ease), border-color var(--ease), color var(--ease); }
+    .highlights { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 28px; }
+    .highlight { min-width: 0; padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); transition: background-color var(--ease), border-color var(--ease); }
+    .highlight strong { display: block; margin-bottom: 6px; font-size: clamp(1.1rem, 2vw, 1.35rem); letter-spacing: -.02em; }
+    .highlight span { display: block; color: var(--muted); font-size: .88rem; line-height: 1.5; }
+    .contact { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--line); transition: border-color var(--ease); }
+    .email-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .email { min-width: 0; color: var(--text); font-weight: 650; overflow-wrap: anywhere; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    .email:hover, .social-links a:hover { color: var(--accent); }
+    .copy-button {
+      min-height: 44px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: .875rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--ease), border-color var(--ease), transform var(--ease);
+    }
+    .copy-button:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .social-links { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 12px; }
+    .social-links a { min-height: 44px; display: inline-flex; align-items: center; color: var(--muted); font-weight: 650; text-underline-offset: 4px; transition: color var(--ease); }
+    .toast {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      max-width: calc(100vw - 32px);
+      padding: 12px 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--text);
+      color: var(--card);
+      box-shadow: var(--shadow);
+      font-size: .9rem;
+      font-weight: 650;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity var(--ease), transform var(--ease), background-color var(--ease), color var(--ease);
+    }
+    .toast.is-visible { opacity: 1; transform: translateY(0); }
+    @keyframes arrive { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    @media (min-width: 640px) { body { padding: 40px 28px; } .card-content { padding: 0 44px 44px; } }
+    @media (min-width: 820px) {
+      .profile-grid { grid-template-columns: minmax(245px, .78fr) minmax(0, 1.5fr); gap: clamp(34px, 6vw, 88px); padding-top: 20px; }
+      .avatar { width: clamp(150px, 17vw, 200px); height: clamp(150px, 17vw, 200px); margin-top: -120px; }
+      .intro h1 { margin-top: 22px; }
+      .profile-details { padding-top: 12px; }
+      .highlights { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 420px) { .highlights { grid-template-columns: 1fr; } .card-content { padding-right: 20px; padding-left: 20px; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <article class="profile-card" aria-labelledby="profile-name">
+      <header class="card-top" aria-label="Decorative profile cover">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.6 8.6 0 1 0 20.2 15.3Z"/></svg>
+        </button>
+      </header>
+      <div class="card-content">
+        <div class="profile-grid">
+          <section class="intro" aria-labelledby="profile-name">
+            <img class="avatar" src="profile-photo.jpg" alt="Portrait of Kush Chauhan" width="200" height="200">
+            <h1 id="profile-name">Kush Chauhan</h1>
+            <p class="role">Full-Stack Developer</p>
+            <p class="location">Ghaziabad, Uttar Pradesh, India</p>
+            <p class="bio">I build web applications, APIs, and reliable backend services across the frontend and backend.</p>
+            <h2 class="section-label" id="skills-heading">Technical skills</h2>
+            <ul class="skills" aria-labelledby="skills-heading"><li>JavaScript</li><li>Angular</li><li>Node.js</li><li>Python</li><li>FastAPI</li><li>Salesforce</li></ul>
+          </section>
+          <section class="profile-details" aria-label="Profile details">
+            <h2 class="section-label">Selected impact</h2>
+            <div class="highlights">
+              <div class="highlight"><strong>60% faster</strong><span>Creator onboarding with an automated KYC pipeline</span></div>
+              <div class="highlight"><strong>40% more</strong><span>Content processing throughput under production load</span></div>
+              <div class="highlight"><strong>6 event types</strong><span>Handled in a chatbot to Salesforce integration</span></div>
+            </div>
+            <footer class="contact">
+              <h2 class="section-label">Get in touch</h2>
+              <div class="email-row">
+                <a class="email" href="mailto:kushchauhan.dev@gmail.com">kushchauhan.dev@gmail.com</a>
+                <button class="copy-button" id="copy-email" type="button">Copy email</button>
+              </div>
+              <nav class="social-links" aria-label="Social profiles">
+                <a href="https://github.com/kush-prog" target="_blank" rel="noopener noreferrer">GitHub <span class="sr-only"> (opens in a new tab)</span></a>
+                <a href="https://linkedin.com/kush-chauhan" target="_blank" rel="noopener noreferrer">LinkedIn <span class="sr-only"> (opens in a new tab)</span></a>
+                <a href="https://kush-chauhan.dev" target="_blank" rel="noopener noreferrer">Portfolio <span class="sr-only"> (opens in a new tab)</span></a>
+              </nav>
+            </footer>
+          </section>
+        </div>
+      </div>
+    </article>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <style>.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }</style>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const themeButton = document.getElementById('theme-toggle');
+      const copyButton = document.getElementById('copy-email');
+      const toast = document.getElementById('toast');
+      const email = 'kushchauhan.dev@gmail.com';
+      let toastTimer;
+
+      function updateThemeButton(theme) {
+        const isDark = theme === 'dark';
+        themeButton.setAttribute('aria-pressed', String(isDark));
+        themeButton.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+      }
+
+      function setTheme(theme) {
+        root.dataset.theme = theme;
+        updateThemeButton(theme);
+        try { localStorage.setItem('profile-theme', theme); } catch (_) { /* The page still works without storage. */ }
+      }
+
+      function showToast(message) {
+        window.clearTimeout(toastTimer);
+        toast.textContent = message;
+        toast.classList.add('is-visible');
+        toastTimer = window.setTimeout(() => toast.classList.remove('is-visible'), 2000);
+      }
+
+      function copyWithFallback(text) {
+        const field = document.createElement('textarea');
+        field.value = text;
+        field.setAttribute('readonly', '');
+        field.style.position = 'fixed';
+        field.style.opacity = '0';
+        document.body.appendChild(field);
+        field.select();
+        let copied = false;
+        try { copied = document.execCommand('copy'); } catch (_) { copied = false; }
+        field.remove();
+        return copied;
+      }
+
+      async function copyEmail() {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(email);
+            showToast('Email copied!');
+          } else if (copyWithFallback(email)) {
+            showToast('Email copied!');
+          } else {
+            showToast('Could not copy email. Please copy it manually.');
+          }
+        } catch (_) {
+          showToast(copyWithFallback(email) ? 'Email copied!' : 'Could not copy email. Please copy it manually.');
+        }
+      }
+
+      updateThemeButton(root.dataset.theme || 'light');
+      themeButton.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+      copyButton.addEventListener('click', copyEmail);
+    })();
+  </script>
+</body>
+</html>

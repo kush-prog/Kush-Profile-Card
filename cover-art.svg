@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 480" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="100" y1="30" x2="1460" y2="500" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#292b2d"/><stop offset=".55" stop-color="#45443d"/><stop offset="1" stop-color="#716743"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="250" y1="400" x2="1290" y2="40" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffe785" stop-opacity=".9"/><stop offset="1" stop-color="#fff5c7" stop-opacity=".72"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0v48" stroke="#BFD4FF" stroke-opacity=".08"/>
+    </pattern>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h1600v480H0z"/>
+  <path fill="url(#grid)" d="M0 0h1600v480H0z"/>
+  <circle cx="1280" cy="110" r="250" fill="#ffe785" fill-opacity=".12"/>
+  <circle cx="330" cy="470" r="310" fill="#fff0ad" fill-opacity=".1"/>
+  <g stroke="url(#glow)" stroke-width="2">
+    <path d="M530 420 730 280h210l160-125h230"/>
+    <path d="M780 480 980 345h190l160-95h270"/>
+    <path d="M950 0v85l-105 80v90h180l135 100h260"/>
+    <path d="M1180 0v65l135 100h175"/>
+  </g>
+  <g fill="#fff4c7" stroke="#ffe785" stroke-width="3">
+    <circle cx="730" cy="280" r="6"/><circle cx="940" cy="280" r="6"/><circle cx="1100" cy="155" r="6"/>
+    <circle cx="980" cy="345" r="6"/><circle cx="1170" cy="345" r="6"/><circle cx="1330" cy="250" r="6"/>
+    <circle cx="845" cy="165" r="6"/><circle cx="1025" cy="255" r="6"/><circle cx="1315" cy="165" r="6"/>
+  </g>
+  <g fill="#fff5d6" fill-opacity=".55">
+    <circle cx="1410" cy="88" r="3"/><circle cx="1500" cy="185" r="3"/><circle cx="1260" cy="405" r="3"/>
+    <circle cx="1040" cy="70" r="3"/><circle cx="700" cy="385" r="3"/><circle cx="560" cy="170" r="3"/>
+  </g>
+</svg>
